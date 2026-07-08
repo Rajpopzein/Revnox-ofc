@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="dot" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ff8c3a"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </radialGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="#2f3847"/>
+  <circle cx="24" cy="24" r="13" fill="url(#dot)"/>
+</svg>
