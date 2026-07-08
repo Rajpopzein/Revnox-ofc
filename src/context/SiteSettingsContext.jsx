@@ -6,7 +6,6 @@ const STORAGE_KEY = 'revnox-settings';
 
 const DEFAULTS = {
   dark: false,
-  navStyle: 'pills', // 'pills' | 'dock'
   homeHero: 'split', // 'split' | 'centered'
   episodesLayout: 'grid', // 'grid' | 'list'
 };
@@ -26,7 +25,7 @@ export function SiteSettingsProvider({ children }) {
   const [settings, setSettings] = useState(loadInitial);
 
   useEffect(() => {
-    document.body.dataset.theme = settings.dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = settings.dark ? 'dark' : 'light';
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     } catch {

@@ -36,7 +36,7 @@ function useIsMobile(breakpoint = 860) {
   return isMobile;
 }
 
-function TopPillsNav() {
+export default function Nav() {
   const isMobile = useIsMobile();
   const [navOpen, setNavOpen] = useState(false);
   const { pathname } = useLocation();
@@ -100,45 +100,11 @@ function TopPillsNav() {
               </Link>
             ))}
             <div style={{ padding: '6px 4px 2px' }}>
-              <SettingsPanel anchorClass="dock-anchored" />
+              <SettingsPanel anchorClass="fixed-anchored" />
             </div>
           </nav>
         )}
       </div>
     </header>
   );
-}
-
-function DockNav() {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-
-  return (
-    <>
-      <div className="dock-brand-row">
-        <button className="brandmark" onClick={() => navigate('/')} aria-label="Revnox home">
-          <span className="dot" />
-          REVNOX
-        </button>
-      </div>
-      <div className="dock-nav">
-        {navLinks.map((n) => (
-          <Link
-            key={n.to}
-            to={n.to}
-            className={`nav-link${isActive(pathname, n.to) ? ' active' : ''}`}
-          >
-            {n.label}
-          </Link>
-        ))}
-        <SettingsPanel anchorClass="dock-anchored" />
-        <ThemeToggle />
-      </div>
-    </>
-  );
-}
-
-export default function Nav() {
-  const { navStyle } = useSiteSettings();
-  return navStyle === 'dock' ? <DockNav /> : <TopPillsNav />;
 }

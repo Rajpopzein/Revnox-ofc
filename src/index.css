@@ -31,7 +31,10 @@
   color-scheme: light;
 }
 
-[data-theme='dark'] {
+/* Theme attribute lives on <html>: the composite shadow recipes below
+   (--raise, --sink, …) resolve their inner var() references at :root,
+   so overriding --shd/--shl any lower (e.g. on body) has no effect on them. */
+:root[data-theme='dark'] {
   --bg: #262c36;
   --bg2: #212630;
   --shd: #161a21;
@@ -376,45 +379,6 @@ nav.topnav {
   border-radius: var(--r-sm);
 }
 
-/* dock nav */
-.dock-brand-row {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 18px 22px 0;
-  display: flex;
-  justify-content: center;
-}
-.dock-nav {
-  position: fixed;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  z-index: 60;
-  display: flex;
-  gap: 4px;
-  padding: 9px;
-  border-radius: var(--r-pill);
-  background: var(--bg);
-  box-shadow: var(--raise-lg), 0 4px 24px var(--hdsh);
-  max-width: calc(100vw - 24px);
-  overflow-x: auto;
-  align-items: center;
-}
-.dock-nav .nav-link {
-  padding: 10px 14px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.dock-nav .nav-link.active {
-  color: #fff;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  box-shadow: 3px 3px 8px rgba(197, 120, 60, 0.5);
-}
-.dock-spacer {
-  height: 80px;
-}
-
 /* settings panel */
 .settings-wrap {
   position: relative;
@@ -434,7 +398,7 @@ nav.topnav {
   flex-direction: column;
   gap: 14px;
 }
-.settings-panel.dock-anchored {
+.settings-panel.fixed-anchored {
   position: fixed;
   right: 12px;
   bottom: 78px;

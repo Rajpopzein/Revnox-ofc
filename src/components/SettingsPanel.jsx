@@ -4,7 +4,7 @@ import { useSiteSettings } from '../context/SiteSettingsContext';
 export default function SettingsPanel({ anchorClass = '' }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
-  const { navStyle, homeHero, episodesLayout, update } = useSiteSettings();
+  const { homeHero, episodesLayout, update } = useSiteSettings();
 
   useEffect(() => {
     if (!open) return;
@@ -28,17 +28,6 @@ export default function SettingsPanel({ anchorClass = '' }) {
       {open && (
         <div className={`settings-panel ${anchorClass}`}>
           <div className="settings-title">Layout options</div>
-          <div className="settings-field">
-            <label htmlFor="opt-nav">Nav style</label>
-            <select
-              id="opt-nav"
-              value={navStyle}
-              onChange={(e) => update({ navStyle: e.target.value })}
-            >
-              <option value="pills">Top pills</option>
-              <option value="dock">Floating dock</option>
-            </select>
-          </div>
           <div className="settings-field">
             <label htmlFor="opt-hero">Home hero</label>
             <select
