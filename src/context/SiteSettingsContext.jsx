@@ -4,40 +4,33 @@ const SiteSettingsContext = createContext(null);
 
 const STORAGE_KEY = 'revnox-settings';
 
-const DEFAULTS = {
-  dark: false,
-  homeHero: 'split', // 'split' | 'centered'
-  episodesLayout: 'grid', // 'grid' | 'list'
-};
-
-function loadInitial() {
-  if (typeof window === 'undefined') return DEFAULTS;
+function loadInitialDark() {
+  if (typeof window === 'undefined') return false;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-    return { ...DEFAULTS, dark: saved.dark ?? prefersDark ?? false, ...saved };
+    if (typeof saved.dark === 'boolean') return saved.dark;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
   } catch {
-    return DEFAULTS;
+    return false;
   }
 }
 
 export function SiteSettingsProvider({ children }) {
-  const [settings, setSettings] = useState(loadInitial);
+  const [dark, setDark] = useState(loadInitialDark);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = settings.dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ dark }));
     } catch {
       /* localStorage unavailable — ignore */
     }
-  }, [settings]);
+  }, [dark]);
 
-  const update = (patch) => setSettings((s) => ({ ...s, ...patch }));
-  const toggleTheme = () => update({ dark: !settings.dark });
+  const toggleTheme = () => setDark((d) => !d);
 
   return (
-    <SiteSettingsContext.Provider value={{ ...settings, update, toggleTheme }}>
+    <SiteSettingsContext.Provider value={{ dark, toggleTheme }}>
       {children}
     </SiteSettingsContext.Provider>
   );

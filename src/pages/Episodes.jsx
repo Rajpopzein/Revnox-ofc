@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { episodes } from '../data/content';
 import Icon from '../components/Icon';
-import { useSiteSettings } from '../context/SiteSettingsContext';
 
 const FILTERS = ['All', 'Maintenance', 'Reviews', 'Features'];
 
 export default function Episodes() {
   const [filter, setFilter] = useState('All');
-  const { episodesLayout } = useSiteSettings();
   const filtered = episodes.filter((e) => filter === 'All' || e.cat === filter);
 
   return (
@@ -42,44 +40,27 @@ export default function Episodes() {
         ))}
       </div>
 
-      {episodesLayout === 'list' ? (
-        <div className="ep-list-col">
-          {filtered.map((e) => (
-            <Link to={`/episodes/${e.slug}`} className="ep-row" key={e.num}>
-              <span className="num">{e.num}</span>
-              <span className="ep-row-body">
-                <span className="title">{e.title}</span>
-                <span className="meta">
-                  {e.cat} · {e.views} views · {e.date}
-                </span>
+      <div className="ep-card-grid">
+        {filtered.map((e) => (
+          <Link to={`/episodes/${e.slug}`} className="ep-card" key={e.num}>
+            <span className="ep-thumb">
+              <span className="play">
+                <Icon name="play" size={20} />
               </span>
-              <span className="dur-chip">{e.dur}</span>
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <div className="ep-card-grid">
-          {filtered.map((e) => (
-            <Link to={`/episodes/${e.slug}`} className="ep-card" key={e.num}>
-              <span className="ep-thumb">
-                <span className="play">
-                  <Icon name="play" size={20} />
-                </span>
-                <span className="dur-badge">{e.dur}</span>
+              <span className="dur-badge">{e.dur}</span>
+            </span>
+            <span className="ep-card-body">
+              <span className="cat">
+                EP {e.num} · {e.cat}
               </span>
-              <span className="ep-card-body">
-                <span className="cat">
-                  EP {e.num} · {e.cat}
-                </span>
-                <span className="title">{e.title}</span>
-                <span className="meta">
-                  {e.views} views · {e.date}
-                </span>
+              <span className="title">{e.title}</span>
+              <span className="meta">
+                {e.views} views · {e.date}
               </span>
-            </Link>
-          ))}
-        </div>
-      )}
+            </span>
+          </Link>
+        ))}
+      </div>
     </main>
   );
 }

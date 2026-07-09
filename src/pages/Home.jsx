@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useSiteSettings } from '../context/SiteSettingsContext';
 import Gauge from '../components/Gauge';
 import Icon from '../components/Icon';
 import { readouts, pillars, episodes } from '../data/content';
@@ -42,43 +41,12 @@ function SplitHero() {
   );
 }
 
-function CenteredHero() {
-  return (
-    <section className="hero centered">
-      <span className="eyebrow">TAMIL BIKE CONTENT</span>
-      <div className="nameplate">
-        <div className="wordmark">
-          REV<span className="rx">NOX</span>
-        </div>
-        <div className="tagline">Know Your Bike</div>
-        <div className="handle-chip">
-          <span className="live-dot" />
-          @revnox-c3n · 500 followers
-        </div>
-      </div>
-      <p className="intro-copy">
-        Tamil-first bike content — maintenance you can actually do in your garage, honest reviews, and clear feature
-        breakdowns. Hook, hack, and CTA in under a minute.
-      </p>
-      <div className="hero-ctas">
-        <Link to="/episodes" className="btn btn-primary">
-          Watch Latest
-        </Link>
-        <Link to="/collab" className="btn btn-soft">
-          Collab With Me
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
-  const { homeHero } = useSiteSettings();
   const latest = episodes.slice(0, 4);
 
   return (
     <main data-screen-label="Home">
-      {homeHero === 'centered' ? <CenteredHero /> : <SplitHero />}
+      <SplitHero />
 
       <section className="section">
         <div className="sec-head">

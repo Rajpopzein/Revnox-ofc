@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { navLinks } from '../data/content';
 import { useSiteSettings } from '../context/SiteSettingsContext';
-import SettingsPanel from './SettingsPanel';
 
 function isActive(pathname, to) {
   if (to === '/') return pathname === '/';
@@ -67,7 +66,6 @@ export default function Nav() {
                 {n.label}
               </Link>
             ))}
-            <SettingsPanel />
             <ThemeToggle />
           </nav>
         )}
@@ -99,9 +97,6 @@ export default function Nav() {
                 {n.label}
               </Link>
             ))}
-            <div style={{ padding: '6px 4px 2px' }}>
-              <SettingsPanel anchorClass="fixed-anchored" />
-            </div>
           </nav>
         )}
       </div>
